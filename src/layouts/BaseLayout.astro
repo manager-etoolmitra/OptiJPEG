@@ -59,6 +59,14 @@ const jsonLdGraph = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Typography (Google Fonts with display=swap for optimal CLS/LCP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Open Graph -->
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content="website" />
@@ -89,10 +97,19 @@ const jsonLdGraph = {
     <Footer />
 
     <script>
+      const header = document.getElementById('top');
       const menuBtn = document.getElementById('menuToggleBtn');
       const mobileNav = document.getElementById('mobileNav');
       const iconOpen = document.getElementById('menuIconOpen');
       const iconClose = document.getElementById('menuIconClose');
+
+      if (header) {
+        const updateHeaderScroll = () => {
+          header.classList.toggle('scrolled', window.scrollY > 8);
+        };
+        updateHeaderScroll();
+        window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+      }
 
       if (menuBtn && mobileNav && iconOpen && iconClose) {
         menuBtn.addEventListener('click', () => {

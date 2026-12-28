@@ -37,7 +37,13 @@ const {
             <h3>Compress JPEG to {page.label}</h3>
             <p>{page.bestFor[0]}.</p>
             <span class="size-tile-cta">
-              {isCurrent ? 'You are using this preset' : `Open ${page.label} tool →`}
+              <span>{isCurrent ? 'Active preset' : `Open ${page.label} tool`}</span>
+              {!isCurrent && (
+                <svg class="tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              )}
             </span>
           </a>
         );

@@ -29,6 +29,7 @@ const { currentPath } = Astro.props;
         <a
           href={item.href}
           class:list={['nav-link', { active: currentPath === item.href }]}
+          aria-current={currentPath === item.href ? 'page' : undefined}
         >
           {item.label}
         </a>
@@ -77,14 +78,23 @@ const { currentPath } = Astro.props;
         <a
           href={item.href}
           class:list={['mobile-nav-link', { active: currentPath === item.href }]}
+          aria-current={currentPath === item.href ? 'page' : undefined}
         >
           <span>{item.label}</span>
-          <span aria-hidden="true">›</span>
+          <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
         </a>
       ))}
-      <a href="/privacy-policy/" class="mobile-nav-link">
+      <a
+        href="/privacy-policy/"
+        class:list={['mobile-nav-link', { active: currentPath === '/privacy-policy/' }]}
+        aria-current={currentPath === '/privacy-policy/' ? 'page' : undefined}
+      >
         <span>Privacy Policy</span>
-        <span aria-hidden="true">›</span>
+        <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
       </a>
     </div>
   </nav>
