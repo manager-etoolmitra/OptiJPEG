@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${SITE.url}/privacy-policy/` }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={`Privacy Policy — ${SITE.name}`}
+  description="OptiJPEG processes all images 100% locally inside your web browser. Zero uploads, zero storage, and automatic EXIF/GPS metadata removal."
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Privacy Policy</span>
+      </nav>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: December 28, 2026 — Your images never leave your device.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="container article-wrap">
+      <article class="article-block">
+        <h2>Zero Image Uploads</h2>
+        <p>{SITE.name} is engineered as a purely client-side web application. When you select, drop, or paste a photo (including sensitive documents such as passports, signatures, or ID cards), the image is decoded, resized, compressed, and packaged into a download entirely inside your own browser’s local memory.</p>
+        <p>We do not transmit, store, inspect, sell, or train models on your images.</p>
+      </article>
+
+      <article class="article-block">
+        <h2>EXIF &amp; Metadata Removal</h2>
+        <p>Re-encoding an image via HTML5 Canvas automatically strips embedded EXIF camera information, GPS coordinates, device serial details, XMP tags, and embedded thumbnail previews before saving your optimized file.</p>
+      </article>
+
+      <article class="article-block">
+        <h2>Cookies &amp; Local Storage</h2>
+        <p>{SITE.name} requires no account, login, or tracking cookies to compress images. Your selected target-size presets stay strictly inside the current browser tab session.</p>
+      </article>
+
+      <article class="article-block">
+        <h2>Contact</h2>
+        <p>If you have questions about this policy, email us at <a href={`mailto:${SITE.email}`} style="color:var(--navy);font-weight:700;">{SITE.email}</a>.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

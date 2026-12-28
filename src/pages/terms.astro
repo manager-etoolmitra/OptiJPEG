@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Terms of Use', item: `${SITE.url}/terms/` }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={`Terms of Use — ${SITE.name}`}
+  description="Simple, plain-English terms of use for OptiJPEG's free client-side image optimizer."
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Terms of Use</span>
+      </nav>
+      <h1>Terms of Use</h1>
+      <p>Last updated: December 28, 2026 — Straightforward terms for using {SITE.name}.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="container article-wrap">
+      <article class="article-block">
+        <h2>Free Personal &amp; Commercial Use</h2>
+        <p>{SITE.name} is provided free of charge for both personal and commercial image optimization. You retain full ownership and copyright of every image you process using this tool.</p>
+      </article>
+
+      <article class="article-block">
+        <h2>Verify Output Before Official Submission</h2>
+        <p>While {SITE.name} targets exact byte limits accurately and provides visual split previews, always inspect your final downloaded JPEG to confirm legibility, pixel dimensions, and portal acceptance rules before submitting official applications or printing.</p>
+      </article>
+
+      <article class="article-block">
+        <h2>Availability &amp; Disclaimer</h2>
+        <p>The service is provided “as is” without warranties of any kind. We are not responsible for rejected form submissions, browser compatibility quirks, or loss of original files—always keep a backup of your original image before overwriting it.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

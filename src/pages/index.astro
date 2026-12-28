@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Optimizer from '../components/Optimizer.astro';
+import TargetSizeGrid from '../components/TargetSizeGrid.astro';
+import { SITE } from '../data/site';
+import { TARGET_PAGES } from '../data/targetPages';
+
+const homeFaqs = [
+  {
+    q: 'How can I compress a JPEG to 20 KB, 50 KB, or 100 KB without losing clarity?',
+    a: 'Select your exact target size card (or open its dedicated page) and leave Smart Auto-Resize enabled. OptiJPEG finds the highest readable JPEG quality under your cap and smoothly scales dimensions only if needed.'
+  },
+  {
+    q: 'Are my photos uploaded to any server?',
+    a: 'Never. All compression, resizing, EXIF stripping, and ZIP export run locally inside your browser using HTML5 Canvas. Your images never leave your phone or computer.'
+  },
+  {
+    q: 'Can I compress PNG or WebP images into a target-size JPEG?',
+    a: 'Yes. Select any PNG, WebP, or AVIF image and pick a JPEG target size. Transparent areas automatically fill cleanly with your chosen background matte color (white by default).'
+  },
+  {
+    q: 'Can I batch-compress multiple photos and download a ZIP?',
+    a: 'Yes. Select or drop multiple photos together, click Apply to all in the queue bar, and download every optimized file in a single zero-dependency ZIP archive.'
+  },
+  {
+    q: 'Why does OptiJPEG stop slightly below my target (for example 48 KB for 50 KB)?',
+    a: 'Government portals and upload forms enforce strict upper limits—anything over 50.0 KB gets rejected. OptiJPEG targets strictly at or below your byte limit so your file passes on the first try.'
+  }
+];
+
+const homeSchema = [
+  {
+    '@type': 'WebApplication',
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any (Web Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: SITE.description
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: homeFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  }
+];
+---
+
+<BaseLayout
+  title="OptiJPEG — Compress JPEG to 20KB, 50KB, 100KB, 200KB Online Free"
+  description={SITE.description}
+  keywords="jpeg optimizer, compress jpeg to 20kb, compress jpeg to 50kb, reduce jpg to 100kb, compress image to 200kb, passport photo compressor, online jpg size reducer"
+  schema={homeSchema}
+>
+  <Optimizer
+    defaultTargetKb={100}
+    defaultUnit="KB"
+    eyebrow="Mobile-First · 100% In-Browser · Zero Uploads"
+    h1="Compress JPEG to exact target size — free & private."
+    lead="Shrink photos cleanly to 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, or 1 MB in seconds. Smart Auto-Resize protects clarity for forms, passports, resumes, and fast websites."
+  />
+
+  <TargetSizeGrid />
+
+  <section id="how-it-works" class="content-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>How to Reduce JPEG File Size in 3 Steps</h2>
+        <p>No sign-ups, no server queues, and no watermarks—fast on both mobile data and desktop.</p>
+      </div>
+      <ol class="steps-grid">
+        <li class="step-card">
+          <span class="step-num mono">01</span>
+          <h3>Upload or drop your photos</h3>
+          <p>Select one or multiple JPG, PNG, or WebP images from your phone gallery, camera folder, or desktop—or paste with Ctrl+V.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num mono">02</span>
+          <h3>Choose target KB / MB or quality</h3>
+          <p>Pick a preset like 20 KB, 50 KB, 100 KB, or 200 KB, enter a custom byte limit, or switch to the manual Quality % slider.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num mono">03</span>
+          <h3>Compare &amp; download instantly</h3>
+          <p>Inspect sharpness with the split slider, side view, or 8× diff heatmap, then save your optimized JPEG or batch ZIP.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="guide" class="content-section section-white">
+    <div class="container">
+      <div class="section-heading">
+        <h2>JPEG Target Size Reference Guide</h2>
+        <p>Click any target size row to jump directly into its dedicated compressor page.</p>
+      </div>
+
+      <div class="table-wrap card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Target Size</th>
+              <th>Best Use Case</th>
+              <th>Recommended Dimensions</th>
+              <th>Quality Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TARGET_PAGES.map((p) => (
+              <tr>
+                <td><a href={`/${p.slug}/`} class="mono">{p.label}</a></td>
+                <td>{p.shortUse}</td>
+                <td class="mono">{p.recommendedDims}</td>
+                <td>{p.idealQualityRange}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="seo-prose-grid">
+        <article class="seo-card">
+          <h3>Why Smart Auto-Resize outperforms heavy compression</h3>
+          <p>A 12-megapixel camera image (<code>4000 × 3000</code>) cannot fit cleanly into 20 KB or 50 KB through quality reduction alone. Resizing gently with progressive 0.5× downsampling keeps faces, printed text, and signatures sharp at tiny byte budgets.</p>
+        </article>
+        <article class="seo-card">
+          <h3>Automatic EXIF &amp; GPS privacy stripping</h3>
+          <p>Smartphone photos often carry 20–80 KB of hidden camera tags, GPS coordinates, embedded thumbnails, and XMP data. OptiJPEG strips those binary segments cleanly inside your browser—protecting privacy while freeing extra bytes for image clarity.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="content-section">
+    <div class="container faq-container">
+      <div class="section-heading">
+        <h2>Frequently Asked Questions</h2>
+        <p>Clear answers on target-size compression, privacy, formats, and mobile performance.</p>
+      </div>
+      <div class="faq-list">
+        {homeFaqs.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

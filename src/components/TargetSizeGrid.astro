@@ -1,0 +1,47 @@
+---
+import { TARGET_PAGES } from '../data/targetPages';
+
+interface Props {
+  activeSlug?: string;
+  heading?: string;
+  subtitle?: string;
+}
+
+const {
+  activeSlug = '',
+  heading = 'Dedicated Target Size Compressors',
+  subtitle = 'Choose a target size page tailored with recommended dimensions, tips, and Smart Auto-Resize pre-configured.'
+} = Astro.props;
+---
+
+<section id="target-sizes" class="content-section section-white">
+  <div class="container">
+    <div class="section-heading">
+      <h2>{heading}</h2>
+      <p>{subtitle}</p>
+    </div>
+
+    <div class="preset-showcase-grid">
+      {TARGET_PAGES.map((page) => {
+        const isCurrent = page.slug === activeSlug;
+        return (
+          <a
+            href={`/${page.slug}/`}
+            class:list={['size-tile', { current: isCurrent }]}
+            aria-current={isCurrent ? 'page' : undefined}
+          >
+            <div class="size-tile-top">
+              <span class="size-tile-value mono">{page.label}</span>
+              <span class="size-tile-pill">{isCurrent ? 'Active Page' : page.shortUse}</span>
+            </div>
+            <h3>Compress JPEG to {page.label}</h3>
+            <p>{page.bestFor[0]}.</p>
+            <span class="size-tile-cta">
+              {isCurrent ? 'You are using this preset' : `Open ${page.label} tool →`}
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>

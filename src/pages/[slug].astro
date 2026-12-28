@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Optimizer from '../components/Optimizer.astro';
+import TargetSizeGrid from '../components/TargetSizeGrid.astro';
+import { SITE } from '../data/site';
+import { TARGET_PAGES, type TargetPageData } from '../data/targetPages';
+
+export function getStaticPaths() {
+  return TARGET_PAGES.map((page) => ({
+    params: { slug: page.slug },
+    props: { page }
+  }));
+}
+
+interface Props {
+  page: TargetPageData;
+}
+
+const { page } = Astro.props;
+const pageUrl = `${SITE.url}/${page.slug}/`;
+
+const pageSchema = [
+  {
+    '@type': 'WebApplication',
+    name: `OptiJPEG — ${page.h1}`,
+    url: pageUrl,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any (Web Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: page.metaDescription
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Target Sizes', item: `${SITE.url}/target-sizes/` },
+      { '@type': 'ListItem', position: 3, name: `Compress JPEG to ${page.label}`, item: pageUrl }
+    ]
+  },
+  {
+    '@type': 'HowTo',
+    name: `How to Compress a JPEG to ${page.label}`,
+    description: page.heroLead,
+    step: page.steps.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: s.title,
+      text: s.detail
+    }))
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer }
+    }))
+  }
+];
+---
+
+<BaseLayout
+  title={page.metaTitle}
+  description={page.metaDescription}
+  keywords={page.keywords}
+  schema={pageSchema}
+>
+  <Optimizer
+    defaultTargetKb={page.targetKb}
+    defaultUnit={page.unit}
+    eyebrow={`Pre-Configured for ≤ ${page.label} · ${page.shortUse}`}
+    h1={page.h1}
+    lead={page.heroLead}
+    breadcrumbLabel={`Compress to ${page.label}`}
+  />
+
+  <!-- Dedicated Technical Spec Strip + SEO Article -->
+  <section class="content-section section-white">
+    <div class="container">
+      <div class="spec-strip">
+        <div class="spec-card">
+          <div class="spec-label">Target Ceiling</div>
+          <div class="spec-value mono">Strictly ≤ {page.label} ({page.targetKb * 1024} bytes)</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Recommended Dimensions</div>
+          <div class="spec-value mono">{page.recommendedDims}</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Optimal Quality Range</div>
+          <div class="spec-value mono">{page.idealQualityRange}</div>
+        </div>
+      </div>
+
+      <div class="article-wrap">
+        <article class="article-block">
+          <h2>{page.whyTitle}</h2>
+          {page.whyParagraphs.map((para) => (
+            <p>{para}</p>
+          ))}
+        </article>
+
+        <article class="article-block">
+          <h2>Best Use Cases for a {page.label} JPEG</h2>
+          <ul>
+            {page.bestFor.map((useCase) => (
+              <li><strong>{useCase}</strong></li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="article-block">
+          <h2>Step-by-Step: Compress Photos to {page.label}</h2>
+          <ol class="steps-grid">
+            {page.steps.map((step, idx) => (
+              <li class="step-card">
+                <span class="step-num mono">{String(idx + 1).padStart(2, '0')}</span>
+                <h3>{step.title}</h3>
+                <p>{step.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article class="article-block">
+          <h2>Common Mistakes &amp; Quick Fixes</h2>
+          <div class="mistakes-grid">
+            {page.mistakes.map((m) => (
+              <div class="mistake-card">
+                <p class="mistake-issue">✗ {m.issue}</p>
+                <p class="mistake-fix"><strong>Fix:</strong> {m.fix}</p>
+              </div>
+            ))}
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page-Specific FAQ Accordion -->
+  <section class="content-section">
+    <div class="container faq-container">
+      <div class="section-heading">
+        <h2>{page.label} JPEG Compression FAQ</h2>
+        <p>Answers tailored to compressing images safely under {page.label}.</p>
+      </div>
+      <div class="faq-list">
+        {page.faqs.map((faq, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Strong Internal Cross-Linking to Sibling Target Pages -->
+  <TargetSizeGrid
+    activeSlug={page.slug}
+    heading="Need a Different Target Size?"
+    subtitle="Switch directly to any other dedicated exact-size compressor page."
+  />
+</BaseLayout>

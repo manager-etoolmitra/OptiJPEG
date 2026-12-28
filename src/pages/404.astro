@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TargetSizeGrid from '../components/TargetSizeGrid.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) — OptiJPEG"
+  description="The requested page could not be found. Choose a JPEG target-size compressor below."
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>404 — Page Not Found</h1>
+      <p>That URL doesn’t exist. Head back to the optimizer or pick one of our dedicated target-size tools below.</p>
+      <div style="margin-top:20px;">
+        <a href="/" class="btn btn-gold">Go to JPEG Optimizer</a>
+      </div>
+    </div>
+  </section>
+
+  <TargetSizeGrid heading="Popular Target Size Tools" />
+</BaseLayout>

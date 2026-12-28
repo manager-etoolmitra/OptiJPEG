@@ -1,0 +1,17 @@
+{
+  "name": "OptiJPEG — Exact-Size JPEG Optimizer",
+  "short_name": "OptiJPEG",
+  "description": "Compress JPEG, PNG, and WebP photos to exact target sizes like 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, and 1 MB privately inside your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f9fb",
+  "theme_color": "#0f2342",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

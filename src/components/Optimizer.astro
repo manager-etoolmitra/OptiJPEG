@@ -1,0 +1,433 @@
+---
+import { TARGET_PAGES } from '../data/targetPages';
+
+interface Props {
+  defaultTargetKb?: number;
+  defaultUnit?: 'KB' | 'MB';
+  eyebrow?: string;
+  h1: string;
+  lead: string;
+  breadcrumbLabel?: string;
+}
+
+const {
+  defaultTargetKb = 100,
+  defaultUnit = 'KB',
+  eyebrow = '100% Private · Zero Server Uploads',
+  h1,
+  lead,
+  breadcrumbLabel
+} = Astro.props;
+
+const defaultDisplayLabel =
+  defaultTargetKb >= 1024 && defaultTargetKb % 1024 === 0
+    ? `${defaultTargetKb / 1024} MB`
+    : `${defaultTargetKb} KB`;
+
+const defaultInputVal =
+  defaultUnit === 'MB'
+    ? Number((defaultTargetKb / 1024).toFixed(2))
+    : Math.round(defaultTargetKb);
+---
+
+<section
+  id="optimizer"
+  class="optimizer-section"
+  data-default-target-kb={defaultTargetKb}
+  data-default-unit={defaultUnit}
+>
+  <div class="container">
+    {breadcrumbLabel && (
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="/target-sizes/">Target Sizes</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">{breadcrumbLabel}</span>
+      </nav>
+    )}
+
+    <!-- Full-window drag overlay -->
+    <div id="dragOverlay" class="drag-overlay hidden" aria-hidden="true">
+      <div class="drag-overlay-card">
+        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <p class="drag-overlay-title">Drop photos to optimize</p>
+        <p class="drag-overlay-sub">JPG, PNG, or WebP · processed locally</p>
+      </div>
+    </div>
+
+    <input
+      id="fileInput"
+      type="file"
+      accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp"
+      multiple
+      hidden
+    />
+
+    <!-- Empty Landing State -->
+    <div id="emptyState" class="landing-shell">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">{eyebrow}</p>
+        <h1 class="hero-title">{h1}</h1>
+        <p class="hero-subtitle">{lead}</p>
+      </div>
+
+      <!-- Quick Target Size Selector -->
+      <div class="hero-target-bar" aria-label="Choose target file size">
+        <div class="hero-target-header">
+          <span class="hero-target-label">Target size preset</span>
+          <span id="heroSelectedTarget" class="hero-target-selected mono">
+            Selected: {defaultDisplayLabel}
+          </span>
+        </div>
+        <div class="hero-target-chips" role="group" aria-label="Quick target sizes">
+          {TARGET_PAGES.map((p) => (
+            <button
+              type="button"
+              data-hero-target={p.targetKb}
+              class:list={['hero-target-chip mono', { active: p.targetKb === defaultTargetKb }]}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Drop Zone -->
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Upload images to optimize">
+        <div class="drop-zone-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <h2 class="drop-zone-title">Tap to upload or drop photos here</h2>
+        <p class="drop-zone-hint">JPG, PNG, or WebP · batch upload · paste (<kbd>Ctrl+V</kbd>)</p>
+
+        <div class="drop-zone-actions">
+          <button id="browseBtn" type="button" class="btn btn-primary btn-lg">Select Photos</button>
+          <button id="sampleBtn" type="button" class="btn btn-secondary btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            Try sample photo
+          </button>
+        </div>
+
+        <div class="trust-row">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12" /></svg>
+            Zero uploads
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12" /></svg>
+            No watermarks
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12" /></svg>
+            EXIF &amp; GPS stripped
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Studio Workspace -->
+    <div id="studioState" class="studio-shell hidden">
+      <div class="studio-grid">
+        <div class="stage-column">
+          <div class="card stage-card">
+            <div class="stage-toolbar">
+              <div class="toolbar-controls">
+                <div class="segmented" role="tablist" aria-label="Comparison view">
+                  <button type="button" data-view="split" class="seg-btn view-tab active">Split</button>
+                  <button type="button" data-view="side" class="seg-btn view-tab">Side</button>
+                  <button type="button" data-view="diff" class="seg-btn view-tab">Diff map</button>
+                </div>
+                <div class="segmented" role="group" aria-label="Zoom level">
+                  <button type="button" data-zoom="fit" class="seg-btn zoom-tab active">Fit</button>
+                  <button type="button" data-zoom="1" class="seg-btn zoom-tab">100%</button>
+                  <button type="button" data-zoom="2" class="seg-btn zoom-tab">200%</button>
+                </div>
+              </div>
+              <div class="stage-meta">
+                <span id="stageFilename" class="stage-filename">—</span>
+                <span id="stageSourceInfo" class="stage-source mono">—</span>
+              </div>
+            </div>
+
+            <div id="stageContainer" class="stage-viewport checker-bg">
+              <div id="splitView" class="split-view">
+                <div id="splitCanvasWrap" class="split-canvas-wrap">
+                  <img id="splitOptimizedImg" alt="Optimized image preview" draggable="false" class="split-img-base" />
+                  <div id="splitOriginalClip" class="split-original-clip">
+                    <img id="splitOriginalImg" alt="Original image preview" draggable="false" class="split-img-overlay" />
+                  </div>
+                  <div
+                    id="splitHandle"
+                    class="split-handle"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Before and after split slider"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="50"
+                  >
+                    <div class="split-line"></div>
+                    <div class="split-knob" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                    </div>
+                  </div>
+                </div>
+                <span class="stage-badge stage-badge-left">Original</span>
+                <span id="splitOptBadge" class="stage-badge stage-badge-right">Optimized</span>
+                <span id="panHint" class="pan-hint hidden">Drag image to pan</span>
+              </div>
+
+              <div id="sideView" class="side-view hidden">
+                <div class="side-pane">
+                  <img id="sideOriginalImg" alt="Original image" draggable="false" />
+                  <span class="stage-badge stage-badge-left">Original · <span id="sideOrigSize">—</span></span>
+                </div>
+                <div class="side-pane">
+                  <img id="sideOptimizedImg" alt="Optimized image" draggable="false" />
+                  <span class="stage-badge stage-badge-left">Optimized · <span id="sideOptSize">—</span></span>
+                </div>
+              </div>
+
+              <div id="diffView" class="diff-view hidden">
+                <canvas id="diffCanvas"></canvas>
+                <span class="stage-badge stage-badge-left">Error heatmap (8× amplified)</span>
+                <span class="diff-legend">Dark = identical · Warm bright = delta</span>
+              </div>
+
+              <div id="processingIndicator" class="processing-pill hidden">
+                <span class="spinner"></span>
+                Optimizing…
+              </div>
+            </div>
+
+            <div class="metrics-bar">
+              <div class="metrics-primary">
+                <span class="size-compare mono">
+                  <span id="statOrigSize" class="size-old">—</span>
+                  <span class="size-arrow">→</span>
+                  <span id="statOptSize" class="size-new">—</span>
+                </span>
+                <span id="statDeltaBadge" class="delta-badge mono">—</span>
+              </div>
+              <div class="metrics-secondary">
+                <span>Out <strong id="statDims" class="mono">—</strong></span>
+                <span>PSNR <strong id="statPsnr" class="mono">—</strong></span>
+                <span>SSIM <strong id="statSsim" class="mono">—</strong></span>
+                <span class="meta-stat">Meta <strong id="statMeta">—</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="largerWarning" class="warning-banner hidden">
+            <span>Output is larger than original. Lower target size or quality slider.</span>
+            <button id="keepOrigQuickBtn" type="button" class="link-btn">Set {defaultDisplayLabel}</button>
+          </div>
+
+          <div class="card queue-card">
+            <div class="queue-header">
+              <div class="queue-summary">
+                <span class="queue-title">Queue</span>
+                <span id="queueCount" class="mono muted">0 images</span>
+                <span id="queueBatchSavings" class="mono savings-inline hidden"></span>
+              </div>
+              <div class="queue-actions">
+                <button id="applyAllBtn" type="button" class="btn btn-secondary btn-xs hidden">Apply to all</button>
+                <button id="downloadZipBtn" type="button" class="btn btn-gold btn-xs hidden">Download ZIP</button>
+                <button id="clearQueueBtn" type="button" class="btn-text-danger">Clear</button>
+              </div>
+            </div>
+            <div id="queueList" class="queue-list"></div>
+          </div>
+        </div>
+
+        <aside class="card controls-panel" aria-label="Compression controls">
+          <div class="control-group">
+            <div class="group-header">
+              <span class="group-title">Compression Mode</span>
+              <div class="segmented segmented-sm" role="group" aria-label="Compression mode">
+                <button type="button" data-mode="target" class="seg-btn mode-tab active">Target Size</button>
+                <button type="button" data-mode="quality" class="seg-btn mode-tab">Quality %</button>
+              </div>
+            </div>
+
+            <div id="targetModePanel" class="stack-md">
+              <div class="target-grid" role="group" aria-label="Target file size presets">
+                {TARGET_PAGES.map((p) => (
+                  <button
+                    type="button"
+                    data-target={p.targetKb}
+                    class:list={['target-card-btn', { active: p.targetKb === defaultTargetKb }]}
+                  >
+                    <span class="target-card-size mono">{p.label}</span>
+                    <span class="target-card-use">{p.shortUse}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="custom-target-row">
+                <label for="targetValueInput" class="label-sm">Custom</label>
+                <input
+                  id="targetValueInput"
+                  type="number"
+                  min="5"
+                  max="20000"
+                  step={defaultUnit === 'MB' ? '0.1' : '5'}
+                  value={defaultInputVal}
+                  class="text-input mono"
+                />
+                <div class="segmented segmented-sm">
+                  <button type="button" data-unit="KB" class:list={['seg-btn unit-tab mono', { active: defaultUnit === 'KB' }]}>KB</button>
+                  <button type="button" data-unit="MB" class:list={['seg-btn unit-tab mono', { active: defaultUnit === 'MB' }]}>MB</button>
+                </div>
+              </div>
+
+              <label class="checkbox-label auto-resize-box">
+                <input id="autoResizeTargetCheck" type="checkbox" checked />
+                <span>
+                  <strong>Smart Auto-Resize</strong>
+                  <small>Gently lowers dimensions if quality alone cannot hit tiny targets like 20 KB or 50 KB.</small>
+                </span>
+              </label>
+
+              <div id="targetSolverResult" class="solver-box mono">Solving best quality…</div>
+            </div>
+
+            <div id="qualityModePanel" class="stack-sm hidden">
+              <div class="slider-label-row">
+                <label for="qualitySlider" id="qualityDesc" class="muted">Balanced quality &amp; size</label>
+                <span id="qualityValue" class="slider-readout mono">78%</span>
+              </div>
+              <input id="qualitySlider" type="range" min="10" max="100" step="1" value="78" class="studio-slider" />
+              <div class="slider-ticks mono">
+                <span>10</span><span>50</span><span>75</span><span>100</span>
+              </div>
+              <div class="curve-block">
+                <div class="group-header">
+                  <span class="muted">Size curve (tap to scrub)</span>
+                  <span id="curveStatus" class="mono muted">—</span>
+                </div>
+                <div class="curve-box">
+                  <canvas id="curveCanvas" width="300" height="92"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="group-header">
+              <span class="group-title">Dimensions (Resize)</span>
+              <span id="resizeRatioLabel" class="mono muted">100%</span>
+            </div>
+            <div class="chip-row">
+              <button type="button" data-maxw="0" class="chip width-chip mono active">Original</button>
+              <button type="button" data-maxw="1920" class="chip width-chip mono">1920</button>
+              <button type="button" data-maxw="1280" class="chip width-chip mono">1280</button>
+              <button type="button" data-maxw="800" class="chip width-chip mono">800</button>
+              <button type="button" data-maxw="400" class="chip width-chip mono">400</button>
+            </div>
+            <div class="dims-grid">
+              <label class="field-stack">
+                <span class="muted">Width (px)</span>
+                <input id="widthInput" type="number" min="16" max="10000" placeholder="Auto" class="text-input mono" />
+              </label>
+              <button id="lockAspectBtn" type="button" class="lock-btn active" title="Lock aspect ratio" aria-pressed="true" aria-label="Lock aspect ratio">
+                <svg id="lockIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </button>
+              <label class="field-stack">
+                <span class="muted">Height (px)</span>
+                <input id="heightInput" type="number" min="16" max="10000" placeholder="Auto" class="text-input mono" />
+              </label>
+            </div>
+            <div class="checkbox-row">
+              <label class="checkbox-label">
+                <input id="noUpscaleCheck" type="checkbox" checked />
+                Never upscale
+              </label>
+              <label class="checkbox-label">
+                <input id="sharpenCheck" type="checkbox" />
+                Subtle sharpen
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="group-header">
+              <span class="group-title">Output Format</span>
+              <div class="segmented segmented-sm">
+                <button type="button" data-fmt="image/jpeg" class="seg-btn fmt-tab mono active">JPEG</button>
+                <button type="button" data-fmt="image/webp" class="seg-btn fmt-tab mono">WebP</button>
+              </div>
+            </div>
+            <div class="output-grid">
+              <label class="field-stack">
+                <span class="muted">File suffix</span>
+                <input id="suffixInput" type="text" value="-optimized" placeholder="none" class="text-input mono" />
+              </label>
+              <label id="matteWrap" class="field-stack">
+                <span class="muted">Matte (alpha)</span>
+                <span class="color-field">
+                  <input id="matteColor" type="color" value="#ffffff" />
+                  <span id="matteHex" class="mono">#ffffff</span>
+                </span>
+              </label>
+            </div>
+            <div class="meta-box">
+              <div class="group-header">
+                <span class="meta-box-title">Source stream</span>
+                <span class="meta-stripped-tag">EXIF stripped</span>
+              </div>
+              <div id="metaDetails" class="meta-box-body mono">Inspecting binary markers…</div>
+            </div>
+          </div>
+
+          <div class="control-group control-actions">
+            <button id="downloadBtn" type="button" class="btn btn-primary btn-block btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="downloadBtnLabel">Download JPEG</span>
+            </button>
+            <div class="secondary-links">
+              <button id="resetSettingsBtn" type="button" class="btn-link">Reset settings</button>
+              <button id="copyStatsBtn" type="button" class="btn-link">Copy summary</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Download Bar -->
+  <div id="mobileStickyBar" class="mobile-sticky-bar hidden" aria-label="Quick download bar">
+    <div class="mobile-sticky-info">
+      <span id="mobileStickySize" class="mobile-sticky-size mono">—</span>
+      <span id="mobileStickyDelta" class="mobile-sticky-delta mono">—</span>
+    </div>
+    <button id="mobileDownloadBtn" type="button" class="btn btn-gold btn-sm">Download</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</section>
+
+<script>
+  import '../scripts/optimizer.ts';
+</script>

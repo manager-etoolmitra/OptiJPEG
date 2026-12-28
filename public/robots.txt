@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update domain URL before deploying to production
+Sitemap: https://optijpeg.com/sitemap-index.xml

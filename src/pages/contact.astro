@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE.url}/contact/` }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={`Contact ${SITE.name} — Feedback & Feature Requests`}
+  description="Get in touch with OptiJPEG to suggest new target sizes, report a browser issue, or ask questions about JPEG compression."
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+      <h1>Contact Us</h1>
+      <p>Questions, bug reports, or a new target file-size preset you want added? We’d love to hear from you.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="container article-wrap">
+      <article class="article-block">
+        <h2>Direct Email</h2>
+        <p>Reach out anytime for feedback, partnership inquiries, or technical bug reports:</p>
+        <p style="margin-top:14px;">
+          <a href={`mailto:${SITE.email}`} class="btn btn-primary">{SITE.email}</a>
+        </p>
+      </article>
+
+      <article class="article-block">
+        <h2>Helpful Details When Reporting an Issue</h2>
+        <ul>
+          <li><strong>Browser &amp; Device:</strong> e.g., Chrome on Android, Safari on iPhone, Edge on Windows.</li>
+          <li><strong>Target Size Selected:</strong> e.g., 20 KB, 50 KB, or custom KB value.</li>
+          <li><strong>Input Format &amp; Resolution:</strong> e.g., 4000×3000 PNG screenshot (no need to send private images).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
