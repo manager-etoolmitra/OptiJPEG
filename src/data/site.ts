@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://optijpeg.com',
   email: 'hello@optijpeg.com',
   locale: 'en_IN',
-  themeColor: '#0f2342',
+  themeColor: '#002347',
   description:
     'Free mobile-first JPEG optimizer to compress photos to exact target sizes like 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, and 1 MB directly in your browser. Zero uploads, EXIF stripped.',
   ogImage: '/og-default.png',

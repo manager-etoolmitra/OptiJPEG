@@ -689,12 +689,12 @@ function initOptimizer(): void {
     item.curve.forEach((p) => ctx.lineTo(xOf(p.q), yOf(p.size)));
     ctx.lineTo(xOf(item.curve[item.curve.length - 1].q), padT + gh);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(201, 154, 50, 0.16)';
+    ctx.fillStyle = 'rgba(253, 119, 2, 0.16)';
     ctx.fill();
 
     ctx.beginPath();
     item.curve.forEach((p, idx) => (idx === 0 ? ctx.moveTo(xOf(p.q), yOf(p.size)) : ctx.lineTo(xOf(p.q), yOf(p.size))));
-    ctx.strokeStyle = '#0f2342';
+    ctx.strokeStyle = '#002347';
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -703,10 +703,10 @@ function initOptimizer(): void {
     const curY = yOf(Math.min(maxSize, item.optSize || 0));
     ctx.beginPath();
     ctx.arc(curX, curY, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#c99a32';
+    ctx.fillStyle = '#FD7702';
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = '#0f2342';
+    ctx.strokeStyle = '#002347';
     ctx.stroke();
 
     ctx.fillStyle = '#4b5a70';
@@ -1123,9 +1123,9 @@ function initOptimizer(): void {
       const ctx = c.getContext('2d');
       if (!ctx) return;
       const sky = ctx.createLinearGradient(0, 0, 0, H * 0.56);
-      sky.addColorStop(0, '#0f2342'); sky.addColorStop(0.55, '#b89282'); sky.addColorStop(1, '#fae0a8');
+      sky.addColorStop(0, '#002347'); sky.addColorStop(0.55, '#b89282'); sky.addColorStop(1, '#fae0a8');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#1e3f6e'; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+      ctx.fillStyle = '#003F7D'; ctx.fillRect(0, H * 0.55, W, H * 0.45);
       const imd = ctx.getImageData(0, 0, W, H);
       const d = imd.data;
       let seed = 1337;
